@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureLogin — Verification Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="portal">
+  <div class="portal-header">
+    <div class="portal-badge">Secure Access Portal</div>
+    <div class="portal-title">Secure<span>Login</span></div>
+    <div class="portal-sub">Authentication required — credentials verified e</div>
+  </div>
+
+  <div class="card" id="loginCard">
+
+    
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🔓</div>
+      <div class="success-title">Access Granted</div>
+      <div class="success-sub">Identity verified successfully.<br>Redirecting to secure dashboard…</div>
+      <div class="success-tag">✓ Session authenticated</div>
+    </div>
+
+    
+    <div id="loginForm">
+      <div class="field">
+        <label>Username</label>
+        <div class="field-wrap">
+          <input type="text" id="username" placeholder="Enter username" autocomplete="off"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="field-wrap">
+          <input type="password" id="password" placeholder="Enter password"/>
+        </div>
+      </div>
+
+      <div class="attempt-meter" id="attemptMeter">
+        <div class="meter-label">
+          Failed attempts
+          <span id="attemptCount">0 / 3</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+      </div>
+
+      <div class="msg hidden" id="msgBox">
+        <span class="msg-icon" id="msgIcon">⚠</span>
+        <span id="msgText">Invalid credentials. Please try again.</span>
+      </div>
+
+      <div id="buttonContainer">
+        <button class="btn btn-primary" id="loginBtn" onclick="attemptLogin()">
+          Sign In
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="portal-footer">
+    Protected <span>///</span> CAPTCHA Verification <span>///</span> v1.0
+  </div>
+</div>
+
+<div class="overlay" id="captchaOverlay">
+  <div class="captcha-card" id="captchaCard">
+    <div class="captcha-header">
+      <div>
+        <div class="captcha-title">Human Verification</div>
+        <div class="captcha-prompt">Too many failed attempts detected</div>
+      </div>
+      <div class="captcha-shield">🛡️</div>
+    </div>
+
+    <div class="captcha-task" id="captchaTask">Select all images showing a 🐱 cat</div>
+
+    <div class="grid" id="captchaGrid"></div>
+
+    <div class="captcha-error" id="captchaError"></div>
+
+    <div class="captcha-actions">
+      <button class="btn-sm btn-ghost" onclick="regenerateCaptcha()">↺ New challenge</button>
+      <button class="btn-sm btn-verify" id="verifyBtn" onclick="verifyCaptcha()" disabled>Verify</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
